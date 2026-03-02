@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>College Enrollment Form</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .form-container {
+            background: #ffffff;
+            padding: 25px;
+            width: 100%;
+            max-width: 500px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 15px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        .radio-group {
+            margin-top: 10px;
+        }
+
+        .radio-group input {
+            width: auto;
+            margin-right: 5px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        button {
+            width: 48%;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .register-btn {
+            background-color: #3b4f66;
+            color: white;
+        }
+
+        .clear-btn {
+            background-color: #9db0c7;
+            color: white;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <h2>College Enrollment Form</h2>
+
+    <form>
+
+        <label>First Name:</label>
+        <input type="text" placeholder="Enter First Name" required>
+
+        <label>Middle Name:</label>
+        <input type="text" placeholder="Enter Middle Name">
+
+        <label>Last Name:</label>
+        <input type="text" placeholder="Enter Last Name" required>
+
+        <label>Birth Date:</label>
+        <input type="date" id="birthdate" onchange="calculateAge()" required>
+
+        <label>Age:</label>
+        <input type="number" id="age" required>
+
+        <label>Year Level:</label>
+        <select required>
+            <option value="">Select Year Level</option>
+            <option>1st Year</option>
+            <option>2nd Year</option>
+            <option>3rd Year</option>
+            <option>4th Year</option>
+        </select>
+
+        <label>Course:</label>
+        <select required>
+            <option value="">Select Course</option>
+            <option>BS Information Technology</option>
+            <option>BS Computer Science</option>
+            <option>BS Business Administration</option>
+            <option>BS Education</option>
+        </select>
+
+        <label>Sex:</label>
+        <div class="radio-group">
+            <input type="radio" name="sex"> Male
+            <input type="radio" name="sex"> Female
+        </div>
+
+        <label>Contact No:</label>
+        <input type="tel" placeholder="e.g. +639123456789" required>
+
+        <label>Credentials Submitted:</label>
+        <select required>
+            <option value="">Select Credentials</option>
+            <option>Form 137</option>
+            <option>Good Moral Certificate</option>
+            <option>Birth Certificate</option>
+            <option>All Requirements Complete</option>
+        </select>
+
+        <div class="buttons">
+            <button type="submit" class="register-btn">Register</button>
+            <button type="reset" class="clear-btn">Clear</button>
+        </div>
+
+    </form>
+</div>
+
+<script>
+function calculateAge() {
+    const birthdate = document.getElementById("birthdate").value;
+    const birthDateObj = new Date(birthdate);
+    const today = new Date();
+
+    let age = today.getFullYear() - birthDateObj.getFullYear();
+    const monthDiff = today.getMonth() - birthDateObj.getMonth();
+
+    if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDateObj.getDate())) {
+        age--;
+    }
+
+    document.getElementById("age").value = age;
+}
+</script>
+
+</body>
+</html>
